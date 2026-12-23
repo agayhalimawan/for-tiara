@@ -7,3 +7,8 @@ Thumbs.db
 node_modules/
 .claude/
 *.tmp
+*.mp4
+*.mov
+*.webm
+# Rekaman komersial jangan masuk repo publik. Hapus baris ini hanya untuk audio yang boleh kamu sebarkan.
+assets/song.*

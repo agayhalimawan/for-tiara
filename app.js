@@ -7,6 +7,51 @@ const CONFIG = {
   // false = tanpa efek suara kertas / stempel / kamera (kotak musik tetap punya tombol sendiri).
   SOUND_EFFECTS: true,
 
+  // ---------- LAGU ----------
+  MUSIC: {
+    TITLE: "love.",
+    ARTIST: "wave to earth",
+    YOUTUBE_ID: "Q49pnA4jsp8",  // video lirik resmi dari kanal wave to earth
+    FILE: "",                   // opsional, misal "./assets/song.mp3" untuk audio yang memang boleh kamu sebarkan; kalau diisi, menggantikan YouTube
+    AUTOPLAY: true,             // mulai saat segel dibuka
+    LOOP: true,
+    VOLUME: 0.55,               // 0 sampai 1
+    DEDICATION_NOTE: "Tiap lagu ini lewat, yang kepikiran selalu kamu. Jadi sekalian aja aku titip di sini.",
+  },
+  // Lirik utama dibaca dari assets/lyrics.lrc. Ini cadangannya, formatnya: { t: detik, o: "Hangul", r: "romanisasi", m: "terjemahan" }
+  LYRICS: [],
+  // Muncul pelan di atas pemutar saat liriknya belum diisi, atau saat memilih "Catatan Vans".
+  MUSIC_WHISPERS: [
+    "lagu ini aku putar sambil mikirin kamu",
+    "dengerinnya pelan-pelan aja",
+    "kalau bisa, aku mau dengerin ini bareng",
+    "yang ini khusus buat kamu",
+    "semoga harimu setenang lagu ini",
+  ],
+
+  // ---------- FOTO ASLI ----------
+  // Tambah foto: taruh file di assets/photos/, lalu tambah satu baris di sini.
+  // cropFocus = bagian foto yang diutamakan saat dipotong bingkai ("kiri-kanan% atas-bawah%"). tag & date boleh "".
+  MEMORIES: [
+    { src: "fotbar-cosplay.webp", caption: "Kamu selalu jadi yang paling standout.", date: "Desember 2026", tag: "cosplay", cropFocus: "40% 40%" },
+    { src: "fotbar-cafe.webp",    caption: "Sederhana gini aja udah cukup banget.", date: "Desember 2026", tag: "kafe", cropFocus: "55% 40%" },
+    { src: "fotbar-bioskop.webp", caption: "Film bagus jadi makin seru karena nontonnya bareng kamu.", date: "Desember 2026", tag: "bioskop", cropFocus: "55% 40%" },
+  ],
+  POSTCARD_PHOTO: { src: "fotbar-bioskop.webp", cropFocus: "44% 50%" }, // foto di depan kartu pos
+  WALL: { title: "Potongan Kita", subtitle: "Ketuk fotonya buat lihat lebih besar." },
+
+  // ---------- LAYAR SANDI (opsional) ----------
+  // Ini cuma menahan orang yang iseng buka. Repo GitHub Pages gratis bersifat publik: jawaban, teks,
+  // dan foto tetap bisa dilihat siapa pun yang membuka kode atau link filenya. Jangan pakai sandi sungguhan.
+  PASSCODE: {
+    ENABLED: false,
+    QUESTION: "Tanggal spesial kita?",
+    ANSWERS: ["01-01-2026", "1 januari 2026"], // ganti dulu; huruf besar, spasi, dan tanda baca diabaikan
+    HINT: "Tulis seperti 01-01-2026",
+    BUTTON: "Buka",
+    WRONG: "Belum pas, coba lagi ya.",
+  },
+
   INTRO: {
     to: "Untuk Tiara",
     hint: "Ketuk segel untuk membuka surat",
@@ -146,6 +191,7 @@ const STICKERS = [
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const asset = (n) => `./assets/${n}.webp`;
+  const photo = (n) => `./assets/photos/${n}`;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const rand = (a, b) => a + Math.random() * (b - a);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -155,14 +201,16 @@ const STICKERS = [
   $$("[data-t]").forEach((n) => { n.textContent = n.dataset.t.split(".").reduce((o, k) => o?.[k], CONFIG) ?? ""; });
 
   /* ---------- audio: everything is synthesised ---------- */
+  let onSfx = () => {};
   const audio = (() => {
-    let ctx, master, noise, timer, step = 0, next = 0, bus;
+    let ctx, master, meter, noise, timer, step = 0, next = 0, bus;
     const ready = () => {
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         ctx = new AC();
         master = ctx.createGain(); master.gain.value = .7; master.connect(ctx.destination);
+        try { meter = ctx.createAnalyser(); meter.fftSize = 64; meter.smoothingTimeConstant = .85; } catch { meter = null; }
         noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
         const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
@@ -183,7 +231,7 @@ const STICKERS = [
         o.connect(g).connect(out); o.start(t); o.stop(t + dur + .05);
       });
     };
-    const fx = (fn) => () => { if (CONFIG.SOUND_EFFECTS && ready()) fn(ctx.currentTime + .01); };
+    const fx = (fn, duck = true) => () => { if (CONFIG.SOUND_EFFECTS && ready()) { if (duck) onSfx(); fn(ctx.currentTime + .01); } };
     const hz = (n) => 440 * 2 ** ((n - 69) / 12);
     // original lullaby: [midi melody | 0, bass | 0], eighth notes in F major
     const M = [77,0,81,84,0,81,79,0,77,0,74,77,0,0,0,0, 74,0,77,81,0,79,77,0,79,0,0,76,0,0,0,0, 77,0,81,84,0,86,84,0,81,0,79,81,0,0,0,0, 82,0,81,79,0,77,76,0,77,0,0,0,0,0,0,0];
@@ -206,16 +254,20 @@ const STICKERS = [
         o.connect(g).connect(master); o.start(t); o.stop(t + .26); hiss(t, .07, 900, .5, .25, "lowpass", .002);
       }),
       shutter: fx((t) => { hiss(t, .035, 4200, 1.2, .5, "bandpass", .001); hiss(t + .07, .05, 2300, 1, .4, "bandpass", .001); hiss(t + .14, .26, 1300, 3, .05); }),
-      pop: fx((t) => bell(t, hz(89), .05, .7)),
+      pop: fx((t) => bell(t, hz(89), .05, .7), false),
       puff: fx((t) => hiss(t, .5, 900, .5, .28, "bandpass", .08)),
       music(on) {
         clearInterval(timer);
         if (bus) { const b = bus; b.gain.setTargetAtTime(0, ctx.currentTime, .12); setTimeout(() => b.disconnect(), 900); bus = null; }
         if (!on) return true;
         if (!ready()) return false;
-        bus = ctx.createGain(); bus.connect(master); step = 0; next = ctx.currentTime + .08; tick(); timer = setInterval(tick, 160);
+        bus = ctx.createGain(); bus.connect(master); if (meter) bus.connect(meter); step = 0; next = ctx.currentTime + .08; tick(); timer = setInterval(tick, 160);
         return true;
       },
+      level(v) { if (bus) bus.gain.setTargetAtTime(v, ctx.currentTime, .1); },
+      // lets a same-origin <audio> drive the meter; silently skipped where unsupported
+      tap(node) { try { if (!ready() || !meter || node.captured || ctx.state !== "running") return; const s = ctx.createMediaElementSource(node); s.connect(ctx.destination); s.connect(meter); node.captured = true; } catch { /* keep plain playback */ } },
+      meter() { if (!meter) return null; const d = new Uint8Array(meter.frequencyBinCount); meter.getByteFrequencyData(d); return [d[1], d[4], d[9]].map((v) => v / 255); },
     };
   })();
 
@@ -230,6 +282,8 @@ const STICKERS = [
     note.classList.add("on"); clearTimeout(noteT); noteT = setTimeout(() => note.classList.remove("on"), 2600);
   };
   const showToast = (text, ms = 3200) => { toast.textContent = text; toast.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("on"), ms); };
+
+  const openDialog = (d) => { d.showModal(); body.classList.add("modal"); note.classList.remove("on"); };
 
   /* ---------- canvases ---------- */
   const pc = $("#petals"), pg = pc.getContext("2d"), fc = $("#fx"), fg = fc.getContext("2d");
@@ -295,6 +349,151 @@ const STICKERS = [
     showNote(CONFIG.PETAL_WHISPERS[whisper++ % CONFIG.PETAL_WHISPERS.length], x, y);
   });
 
+  /* ---------- lyrics: [mm:ss.xx] original | romanised | translation (plain LRC and SRT also work) ---------- */
+  const parseLyrics = (raw) => {
+    const out = [], text = raw.replace(/^\uFEFF/, "").replace(/\r/g, ""), sec = (m, s) => +m * 60 + +s.replace(",", ".");
+    const push = (t, line) => { const [o = "", r = "", m = ""] = line.split("|").map((x) => x.trim()); if (o || r || m) out.push({ t: Math.max(0, t), o, r, m }); };
+    if (/-->/.test(text)) text.split(/\n{2,}/).forEach((b) => { const m = b.match(/(\d+):(\d+):(\d+[,.]\d+)\s*-->.*\n([\s\S]+)/); if (m) push(+m[1] * 3600 + sec(m[2], m[3]), m[4].trim().replace(/\n/g, " | ")); });
+    else {
+      const off = (+(text.match(/^\[offset:\s*([+-]?\d+)\]/m) || [])[1] || 0) / 1000;
+      text.split("\n").forEach((l) => { l = l.trim(); if (!l || l[0] === "#") return; const tags = [...l.matchAll(/\[(\d+):(\d+(?:[.,]\d+)?)\]/g)], rest = l.replace(/\[[^\]]*\]/g, "").trim(); tags.forEach((g) => push(sec(g[1], g[2]) - off, rest)); });
+    }
+    return out.sort((a, b) => a.t - b.t);
+  };
+
+  /* ---------- player: official song, music box, or silence ---------- */
+  const player = (() => {
+    const M = CONFIG.MUSIC, seek = $("#seek"), panel = $("#player"), more = $("#more"), ribbon = $("#ribbon"), tapBtn = $("#tapPlay"), sheet = $("#lyrics"), lyBody = $("#lyBody"), root = document.documentElement;
+    const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    let mode = "off", lastMode = "song", want = false, vol = 0, duck = 1, muted = false, fadeT, duckT, checkT, hiddenPause = false, scrubbing = false, lines = [], active = -1, rib = "lyrics", ribText = "";
+
+    const fileSong = () => {
+      const a = new Audio(); a.preload = "metadata"; a.loop = M.LOOP; a.src = M.FILE; let bad = false;
+      a.addEventListener("error", () => { bad = true; failed(); }); ["play", "pause", "ended"].forEach((e) => a.addEventListener(e, () => sync()));
+      $("#screen").classList.add("art");
+      return { ready: () => !bad, play: () => a.play().then(() => audio.tap(a)).catch((e) => { if (e.name === "NotAllowedError") blocked(); }), pause: () => a.pause(), seek: (t) => { a.currentTime = t; }, time: () => a.currentTime, dur: () => a.duration || 0, on: () => !a.paused && !a.ended, volume: (v) => { a.volume = v; } };
+    };
+    const tubeSong = () => {
+      let p, ok = false, st = -1, asked = false;
+      const load = () => {
+        if (asked) return; asked = true;
+        window.onYouTubeIframeAPIReady = () => { p = new YT.Player("yt", { host: "https://www.youtube-nocookie.com", videoId: M.YOUTUBE_ID, width: "100%", height: "100%", playerVars: { playsinline: 1, rel: 0 }, events: {
+          onReady: () => { ok = true; apply(); if (want && mode === "song") p.playVideo(); },
+          onError: () => { ok = false; failed(); },
+          onStateChange: (e) => {
+            st = e.data;
+            if (st === 0 && M.LOOP) { p.seekTo(0, true); p.playVideo(); }
+            if (st === 1 && !want) { if (mode === "box") audio.music(false); mode = lastMode = "song"; want = true; if (vol < .05) fade(M.VOLUME, 600); } // started from the video itself
+            if (st === 2 && !hiddenPause) want = false;
+            sync();
+          } } }); };
+        const s = el("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => failed(); document.head.append(s);
+      };
+      if (document.readyState === "complete") setTimeout(load, 300); else addEventListener("load", () => setTimeout(load, 300));
+      return { ready: () => ok, play: () => { load(); if (ok) p.playVideo(); }, pause: () => { if (ok) p.pauseVideo(); }, seek: (t) => { if (ok) p.seekTo(t, true); }, time: () => (ok && p.getCurrentTime()) || 0, dur: () => (ok && p.getDuration()) || 0, on: () => st === 1 || st === 3, volume: (v) => { if (ok) p.setVolume(Math.round(v * 100)); } };
+    };
+    const song = M.FILE ? fileSong() : tubeSong();
+
+    const apply = () => { song.volume(muted ? 0 : clamp(vol * duck, 0, 1)); audio.level(muted ? 0 : 1); };
+    const fade = (to, ms, done) => { clearInterval(fadeT); const from = vol, t0 = performance.now(); fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); vol = from + (to - from) * k; apply(); if (k === 1) { clearInterval(fadeT); done?.(); } }, 60); };
+    onSfx = () => { if (mode !== "song" || !song.on()) return; duck = .65; apply(); clearTimeout(duckT); duckT = setTimeout(() => { duck = 1; apply(); }, 400); };
+    const blocked = () => { tapBtn.hidden = false; };
+    const failed = () => { if (mode === "song" && want) { setMode("box"); showToast("Lagunya belum bisa dimuat, jadi kotak musik dulu ya."); } };
+    const playing = () => mode === "song" ? song.on() : mode === "box" && want;
+
+    const playSong = (ms) => {
+      want = true; vol = 0; apply(); song.play(); fade(M.VOLUME, ms);
+      clearTimeout(checkT);
+      checkT = setTimeout(() => {
+        if (mode !== "song" || !want || song.on()) return;
+        if (song.ready()) return blocked();
+        checkT = setTimeout(() => { if (mode === "song" && want && !song.on()) song.ready() ? blocked() : failed(); }, 9000);
+      }, 3200);
+    };
+    const stop = () => { want = false; clearTimeout(checkT); clearInterval(fadeT); song.pause(); audio.music(false); tapBtn.hidden = true; };
+    const setMode = (m, ms = 900) => { stop(); mode = m; if (m !== "off") lastMode = m; if (m === "song") playSong(ms); if (m === "box") { want = audio.music(true); apply(); } sync(); };
+    const toggle = () => { if (playing()) { stop(); sync(); } else setMode(mode === "off" ? lastMode : mode); };
+
+    /* lyrics sheet */
+    const buildLyrics = () => {
+      lyBody.textContent = "";
+      const src = lines.length ? lines : CONFIG.MUSIC_WHISPERS.map((o) => ({ o }));
+      src.forEach((l) => {
+        const n = el(lines.length ? "button" : "p", "ly");
+        [["o", l.o], ["r", l.r], ["m", l.m]].forEach(([k, v]) => { if (v) n.append(el("span", k, v)); });
+        if (lines.length) { n.type = "button"; n.addEventListener("click", () => { if (mode !== "song") setMode("song"); else if (!song.on()) { want = true; song.play(); } song.seek(l.t + .01); active = -1; }); }
+        lyBody.append(n);
+      });
+      lyBody.classList.toggle("untimed", !lines.length); $("#lyShow").hidden = !lines.length;
+      $$("#lyShow button").forEach((b) => { b.hidden = !lines.some((l) => l[b.dataset.k]); });
+      sheet.setAttribute("aria-label", lines.length ? "Lirik" : "Catatan Vans");
+    };
+    const centre = (smooth) => { const n = lyBody.children[active]; if (n && sheet.open && lines.length) lyBody.scrollTo({ top: n.offsetTop - lyBody.clientHeight / 2 + n.offsetHeight / 2, behavior: smooth && !calm.matches ? "smooth" : "auto" }); };
+    $$("#lyShow button").forEach((b) => b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); lyBody.classList.toggle("no-" + b.dataset.k, !on); centre(false); }));
+    lines = CONFIG.LYRICS.slice().sort((a, b) => a.t - b.t); buildLyrics();
+    if (location.protocol !== "file:") fetch("./assets/lyrics.lrc").then((r) => r.ok ? r.text() : "").then((t) => { const p = parseLyrics(t); if (p.length) { lines = p; buildLyrics(); } }).catch(() => {});
+
+    /* UI */
+    const discs = $$(".disc").map((d) => { if (!d.animate || calm.matches) return null; const a = d.animate([{ rotate: "0deg" }, { rotate: "360deg" }], { duration: 4200, iterations: Infinity }); a.playbackRate = 0; return a; }).filter(Boolean);
+    let spin = 0;
+    const setText = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+    const press = (seg, v) => $$("button", seg).forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+    const sync = () => {
+      const on = playing(), s = mode === "song";
+      if (on) tapBtn.hidden = true;
+      body.classList.toggle("playing", on);
+      $("#music").setAttribute("aria-label", on ? "Jeda musik" : "Putar musik"); setText($("#pp"), on ? "Jeda" : "Putar");
+      press($("#srcSeg"), mode); press($("#ribSeg"), rib);
+      setText($("#plSub"), mode === "box" ? "diganti kotak musik" : M.ARTIST);
+      const t = s ? song.time() : 0, d = s ? song.dur() : 0;
+      seek.disabled = !d; if (!scrubbing) { seek.value = d ? t / d * 1000 : 0; setText($("#now"), mmss(t)); } seek.style.setProperty("--p", seek.value / 10 + "%");
+      setText($("#len"), d ? mmss(d) : "–:––");
+      let i = -1; if (s) while (i + 1 < lines.length && lines[i + 1].t <= t + .12) i++;
+      if (i !== active) { lyBody.children[active]?.classList.remove("on"); active = i; if (lines.length) lyBody.children[i]?.classList.add("on"); centre(true); }
+      let txt = "";
+      if (on && rib === "lyrics" && s && lines.length) txt = lines[i] ? lines[i].o || lines[i].m || lines[i].r : "";
+      else if (on && rib !== "none" && body.dataset.at !== "2") { const c = performance.now() / 1000; if (c % 15 < 7) txt = CONFIG.MUSIC_WHISPERS[Math.floor(c / 15) % CONFIG.MUSIC_WHISPERS.length]; }
+      if (txt !== ribText) { ribText = txt; ribbon.classList.remove("on"); if (txt) setTimeout(() => { ribbon.textContent = ribText; if (ribText) ribbon.classList.add("on"); }, 260); }
+    };
+    setInterval(() => {
+      sync();
+      const target = playing() ? 1 : 0; if (spin !== target) { spin = Math.abs(target - spin) < .12 ? target : spin + Math.sign(target - spin) * .12; discs.forEach((a) => { a.playbackRate = spin; }); }
+      const lv = target && !calm.matches ? audio.meter() : null, live = lv && lv.some((v) => v > .02);
+      body.classList.toggle("metered", !!live);
+      if (live) { lv.forEach((v, k) => root.style.setProperty("--e" + k, .3 + v * .7)); root.style.setProperty("--glow", .25 + lv[0] * .5); } else root.style.removeProperty("--glow");
+    }, 160);
+
+    const openPanel = (on) => { panel.hidden = !on; more.setAttribute("aria-expanded", on); body.classList.toggle("panel", on); };
+    more.addEventListener("click", () => openPanel(panel.hidden));
+    addEventListener("pointerdown", (e) => { if (!panel.hidden && !e.target.closest("#player,#dock,dialog")) openPanel(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden && !$("dialog[open]")) { openPanel(false); more.focus(); } });
+    $("#music").addEventListener("click", toggle); $("#pp").addEventListener("click", toggle);
+    $("#mute").addEventListener("click", (e) => { muted = !muted; e.currentTarget.setAttribute("aria-pressed", muted); e.currentTarget.textContent = muted ? "Bunyikan" : "Bisukan"; apply(); });
+    $("#openLyr").addEventListener("click", () => { openPanel(false); openDialog(sheet); requestAnimationFrame(() => centre(false)); });
+    $$("#srcSeg button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.v !== mode || !playing()) setMode(b.dataset.v); }));
+    $$("#ribSeg button").forEach((b) => b.addEventListener("click", () => { rib = b.dataset.v; sync(); }));
+    seek.addEventListener("input", () => { scrubbing = true; $("#now").textContent = mmss(seek.value / 1000 * song.dur()); seek.style.setProperty("--p", seek.value / 10 + "%"); });
+    seek.addEventListener("change", () => { song.seek(seek.value / 1000 * song.dur()); setTimeout(() => { scrubbing = false; }, 250); });
+    // Some phones only allow sound after a tap on the video itself, so bring it into view if this tap is refused too.
+    tapBtn.addEventListener("click", () => { tapBtn.hidden = true; song.play(); setTimeout(() => { if (want && mode === "song" && !song.on()) $(".record").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" }); }, 1500); });
+    document.addEventListener("visibilitychange", () => {
+      if (mode !== "song") return;
+      if (document.hidden && song.on()) { hiddenPause = true; song.pause(); } else if (!document.hidden && hiddenPause) { hiddenPause = false; want = true; song.play(); }
+    });
+    return {
+      open() { if (M.AUTOPLAY) setMode(mode === "off" ? lastMode : mode, 2200); },
+      rewind() { openPanel(false); if (mode === "song" && song.on()) fade(0, 850, () => { stop(); song.seek(0); sync(); }); else { stop(); song.seek(0); } },
+    };
+  })();
+
+  /* ---------- optional passcode ---------- */
+  const gate = $("#gate"), G = CONFIG.PASSCODE;
+  if (G.ENABLED) {
+    const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    gate.hidden = false; $("#intro").inert = true; $("#gateIn").focus();
+    gate.addEventListener("submit", (e) => { e.preventDefault(); if (G.ANSWERS.some((a) => norm(a) === norm($("#gateIn").value))) { gate.hidden = true; $("#intro").inert = false; $("#seal").focus({ preventScroll: true }); } else $("#gateMsg").textContent = G.WRONG; });
+  } else gate.remove();
+
   /* ---------- scene 0: open / close ---------- */
   const intro = $("#intro"), main = $("#main"), seal = $("#seal"), dock = $("#dock");
   dock.inert = true;
@@ -302,7 +501,7 @@ const STICKERS = [
   seal.addEventListener("click", () => {
     if (busy) return; busy = true;
     const b = seal.getBoundingClientRect();
-    audio.paper(); audio.chime(); intro.classList.add("opening");
+    audio.paper(); audio.chime(); player.open(); intro.classList.add("opening");
     burst(b.left + b.width / 2, b.top + b.height / 2, 12, 190, ["#962D32", "#B8965A", "#D7A7AC"]);
     setTimeout(() => {
       scrollTo(0, 0); body.classList.remove("sealed"); body.dataset.at = "1";
@@ -311,7 +510,7 @@ const STICKERS = [
   });
   const reseal = () => {
     if (busy) return;
-    audio.paper(); intro.classList.remove("opening"); intro.inert = false; main.inert = dock.inert = true;
+    audio.paper(); player.rewind(); intro.classList.remove("opening"); intro.inert = false; main.inert = dock.inert = true;
     body.classList.add("sealed"); body.dataset.at = "0"; note.classList.remove("on");
     setTimeout(() => { scrollTo(0, 0); seal.focus({ preventScroll: true }); }, 900);
   };
@@ -346,10 +545,44 @@ const STICKERS = [
   };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !body.classList.contains("sealed")) { o.disconnect(); write(); } }, { rootMargin: "0px 0px -30% 0px" }).observe($("#sheet"));
 
+  /* ---------- photo wall + lightbox ---------- */
+  const strip = $("#strip"), box = $("#lightbox"), MEM = CONFIG.MEMORIES;
+  $$("dialog").forEach((d) => {
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+    d.addEventListener("close", () => body.classList.remove("modal"));
+  });
+  let at = 0;
+  const show = (i) => {
+    at = (i + MEM.length) % MEM.length; const m = MEM[at], im = $("#lbImg");
+    im.src = photo(m.src); im.alt = m.caption; $("#lbCap").textContent = m.caption; $("#lbDate").textContent = m.date || "";
+    if (!calm.matches) im.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "ease-out" });
+  };
+  MEM.forEach((m, i) => {
+    const b = el("button", "snap"), pic = el("span", "snap-pic"), im = el("img"), t = el("img", "snap-tape");
+    b.type = "button"; b.setAttribute("aria-label", "Perbesar foto: " + m.caption); b.style.setProperty("--r", [-2.6, 1.6, -1.2, 2.4][i % 4] + "deg");
+    im.src = photo(m.src); im.alt = ""; im.loading = "lazy"; im.draggable = false; im.style.objectPosition = m.cropFocus || "50% 50%";
+    im.addEventListener("load", () => { if (im.naturalHeight > im.naturalWidth) b.classList.add("tall"); });
+    im.addEventListener("error", () => b.remove());
+    t.src = asset(i % 2 ? "tape-green-gingham" : "tape-pink-hearts"); t.alt = ""; t.loading = "lazy"; pic.append(im); b.append(t, pic, el("span", "snap-cap", m.caption));
+    const meta = [m.date, m.tag].filter(Boolean).join(" · "); if (meta) b.append(el("span", "snap-date", meta));
+    if (!i) { const bow = el("img", "snap-bow"); bow.src = asset("red-bow"); bow.alt = ""; b.append(bow); }
+    b.addEventListener("click", () => { show(i); openDialog(box); });
+    strip.append(b);
+  });
+  if (!MEM.length) $("#wall").remove();
+  if (MEM.length < 2) $$(".nav", box).forEach((n) => n.remove());
+  else { $("#lbPrev").addEventListener("click", () => show(at - 1)); $("#lbNext").addEventListener("click", () => show(at + 1)); }
+  box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+  let swipeX = null;
+  const fig = $("figure", box);
+  fig.addEventListener("pointerdown", (e) => { swipeX = e.clientX; });
+  addEventListener("pointerup", (e) => { if (swipeX === null) return; const d = e.clientX - swipeX; swipeX = null; if (box.open && Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); });
+  $("#pcPhoto").src = photo(CONFIG.POSTCARD_PHOTO.src); $("#pcPhoto").style.objectPosition = CONFIG.POSTCARD_PHOTO.cropFocus;
+
   /* ---------- scene 3: stickers, postcard, camera ---------- */
   const mat = $("#mat");
   STICKERS.forEach((s) => {
-    const b = el("button", "sticker " + (s.cls || "")), im = el("img");
+    const b = el("button", "sticker " + (s.cls || "") + (s.id.startsWith("chibi") ? " chibi" : "")), im = el("img");
     b.type = "button"; b.dataset.note = CONFIG.STICKER_NOTES[s.id] || "";
     im.src = asset(s.id); im.alt = s.alt; im.loading = "lazy"; im.draggable = false; b.append(im);
     const v = { "--x": s.d[0], "--y": s.d[1], "--w": s.d[2], "--mx": s.m[0], "--my": s.m[1], "--mw": s.m[2], "--r": s.r };
@@ -388,9 +621,12 @@ const STICKERS = [
 
   const stack = $("#polaroids"), flash = $("#flash");
   let shot = 0;
+  // real photos first, illustrations mixed in between
+  const real = CONFIG.MEMORIES.map((m) => ({ url: photo(m.src), caption: m.caption, bg: "#E9DFD0", fit: "cover", pos: m.cropFocus || "50% 50%", real: true })), reel = [];
+  for (let i = 0; i < Math.max(real.length, CONFIG.POLAROIDS.length); i++) { if (real[i]) reel.push(real[i]); if (CONFIG.POLAROIDS[i]) reel.push(CONFIG.POLAROIDS[i]); }
   const polaroid = (i, fresh) => {
-    const p = CONFIG.POLAROIDS[i % CONFIG.POLAROIDS.length], f = el("figure", "polaroid" + (fresh ? " new" : "")), pic = el("div", "pic"), im = el("img");
-    im.src = asset(p.img); im.alt = ""; pic.style.background = p.bg; pic.append(im);
+    const p = reel[i % reel.length], f = el("figure", "polaroid" + (fresh ? " new" : "") + (p.real ? " land" : "")), pic = el("div", "pic"), im = el("img");
+    im.src = p.url || asset(p.img); im.alt = ""; pic.style.background = p.bg; pic.append(im);
     f.style.setProperty("--r", [-3, 2, -1.5, 2.5][i % 4] + "deg"); f.style.setProperty("--fit", p.fit); f.style.setProperty("--pos", p.pos); f.style.setProperty("--z", p.zoom || 1);
     f.append(pic, el("figcaption", "", p.caption)); stack.append(f);
     while (stack.children.length > 3) stack.firstChild.remove();
@@ -446,12 +682,7 @@ const STICKERS = [
   });
 
   /* ---------- dock ---------- */
-  const music = $("#music"), dots = $("#dots");
-  music.addEventListener("click", () => {
-    const on = music.getAttribute("aria-pressed") !== "true";
-    if (!audio.music(on)) return;
-    music.setAttribute("aria-pressed", on); music.setAttribute("aria-label", on ? "Matikan kotak musik" : "Putar kotak musik");
-  });
+  const dots = $("#dots");
   const setDot = (n) => { [...dots.children].forEach((d, i) => d.classList.toggle("on", i === n - 1)); dots.setAttribute("aria-label", `Bagian ${n} dari 5`); };
   setDot(1);
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const n = +e.target.dataset.scene; setDot(n); if (!body.classList.contains("sealed")) body.dataset.at = n; } }), { rootMargin: "-50% 0px -50% 0px" });

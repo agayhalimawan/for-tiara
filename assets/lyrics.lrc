@@ -1,0 +1,12 @@
+# Lirik tersinkron. Baris yang diawali # diabaikan.
+# Selama file ini belum punya baris berwaktu, situs memakai CONFIG.LYRICS,
+# lalu CONFIG.MUSIC_WHISPERS (Catatan Vans) kalau itu juga kosong.
+#
+# Format:  [menit:detik.xx] Hangul | Romanisasi | Terjemahan Indonesia
+# Romanisasi dan terjemahan boleh dikosongkan. Contoh (hapus tanda # di depan):
+# [00:12.50] 안녕 | annyeong | halo
+# [00:17.00] 고마워 || makasih
+# [00:22.00] 안녕
+#
+# Geser semua baris sekaligus (milidetik, positif = lirik muncul lebih cepat):
+# [offset:0]
