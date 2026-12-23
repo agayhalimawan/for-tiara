@@ -1,0 +1,9 @@
+# Originals and one-off tooling: never deployed
+raw_assets/
+*.py
+__pycache__/
+.DS_Store
+Thumbs.db
+node_modules/
+.claude/
+*.tmp

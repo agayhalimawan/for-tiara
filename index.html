@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Vans, to Tiara</title>
+<meta name="description" content="Sebuah surat kecil untuk Tiara, dari Vans.">
+<meta property="og:title" content="Untuk Tiara">
+<meta property="og:description" content="Ada surat kecil buat kamu. — Vans">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF5EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C4 19 3 13 3 10a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 3-1 9-13 18z' fill='%23962D32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="sealed">
+<noscript><p style="padding:40px;text-align:center">Surat ini butuh JavaScript untuk dibuka.</p></noscript>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- Scene 0: envelope -->
+<section id="intro" aria-label="Amplop tersegel">
+  <p class="intro-to" data-t="INTRO.to"></p>
+  <div class="env">
+    <div class="env-back"></div>
+    <div class="env-letter"><span data-t="INTRO.peek"></span></div>
+    <svg class="env-front" viewBox="0 0 460 316" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gS" x1="0" x2="1"><stop offset="0" stop-color="#F3E9D8"/><stop offset="1" stop-color="#EADDC7"/></linearGradient>
+        <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F0E2"/><stop offset="1" stop-color="#F1E6D3"/></linearGradient>
+      </defs>
+      <path d="M0 6 232 176 0 316Z" fill="url(#gS)"/><path d="M460 6 228 176 460 316Z" fill="#EDE1CC"/>
+      <path d="M0 316 214 158Q230 147 246 158L460 316Z" fill="url(#gB)" stroke="#B8965A" stroke-opacity=".35"/>
+    </svg>
+    <div class="env-flap" aria-hidden="true">
+      <svg class="out" viewBox="0 0 460 200" preserveAspectRatio="none"><path d="M0 0H460L248 184Q230 198 212 184Z" fill="#F6EDDD" stroke="#B8965A" stroke-opacity=".45"/></svg>
+      <svg class="in" viewBox="0 0 460 200" preserveAspectRatio="none"><path d="M0 0H460L248 184Q230 198 212 184Z" fill="#EFE3CF"/><path d="M34 4H426L244 164Q230 175 216 164Z" fill="#D7A7AC"/></svg>
+    </div>
+    <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+      <g fill="none" stroke="#3F6B4F"><circle cx="60" cy="60" r="55" stroke-width="1.6"/><circle cx="60" cy="60" r="34" stroke-width="1"/></g>
+      <text class="pm-ring"><textPath href="#ring" data-t="INTRO.postmark" textLength="262"></textPath></text>
+      <path d="M60 74c-10-7-12-12-12-15a6 6 0 0 1 12-3 6 6 0 0 1 12 3c0 3-2 8-12 15z" fill="#3F6B4F"/>
+    </svg>
+    <img class="env-bow" src="./assets/red-bow.webp" alt="" width="177" height="184">
+    <button id="seal" type="button" aria-label="Buka segel surat">
+      <span class="wax l"><i data-t="INTRO.seal"></i></span><span class="wax r"><i data-t="INTRO.seal"></i></span><span class="shimmer"></span>
+    </button>
+  </div>
+  <p class="intro-hint" data-t="INTRO.hint"></p>
+</section>
+
+<main id="main" inert>
+  <!-- Scene 1: hero -->
+  <section class="scene hero" id="s1" data-scene="1">
+    <div class="hero-copy">
+      <h1 data-t="HERO.title"></h1>
+      <p class="hero-sub" data-t="HERO.subtitle"></p>
+      <p class="hand hero-cue" data-t="HERO.cue"></p>
+    </div>
+    <div class="spread" id="spread">
+      <img class="p-top" src="./assets/panel-top.webp" width="677" height="647" alt="Ilustrasi gadis berambut ungu tersenyum sambil menyodorkan buket bunga">
+      <img class="p-bot" src="./assets/panel-bottom.webp" width="668" height="616" alt="Ilustrasi cowok pirang tersipu, setangkai bunga merah diselipkan di rambutnya">
+      <p class="hand margin-note" data-t="HERO.marginNote"></p>
+    </div>
+  </section>
+
+  <!-- Scene 2: letter -->
+  <section class="scene" id="s2" data-scene="2">
+    <article class="sheet" id="sheet">
+      <img class="sheet-tape" src="./assets/tape-pink-hearts.webp" alt="" width="377" height="87" loading="lazy">
+      <img class="sheet-lily" src="./assets/lily-flower.webp" alt="" width="282" height="264" loading="lazy">
+      <img class="sheet-bandaid" src="./assets/bandaid-heart.webp" alt="" width="75" height="299" loading="lazy">
+      <p class="sheet-date" data-t="LETTER_DATE"></p>
+      <h2 class="sheet-hi" data-t="LETTER_GREETING"></h2>
+      <div id="letter"></div>
+      <p class="sheet-sign"><span data-t="LETTER_CLOSING"></span><b data-t="LETTER_SIGNATURE"></b></p>
+      <button class="text-btn" id="skip" type="button" data-t="LETTER_SKIP"></button>
+    </article>
+  </section>
+
+  <!-- Scene 3: postcard + scrapbook -->
+  <section class="scene" id="s3" data-scene="3">
+    <header class="head"><h2 data-t="SCRAPBOOK.title"></h2><p data-t="SCRAPBOOK.subtitle"></p></header>
+    <div class="mat" id="mat">
+      <button class="postcard" id="postcard" type="button" aria-pressed="false">
+        <span class="flip">
+          <span class="face front">
+            <span class="photo"><img src="./assets/couple-bouquet.webp" alt="" loading="lazy"></span>
+            <img class="fav" src="./assets/patch-fav-person.webp" alt="" loading="lazy">
+            <span class="stamp"><img src="./assets/cat-paws-perfect.webp" alt="" loading="lazy"></span>
+            <svg class="cancel" viewBox="0 0 160 60" aria-hidden="true"><g fill="none" stroke="#1F1C1A" stroke-opacity=".42" stroke-width="1.5"><path d="M0 10q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M0 22q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M0 34q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M0 46q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></g></svg>
+          </span>
+          <span class="face back">
+            <span class="pc-note" data-t="POSTCARD_BACK.note"></span>
+            <span class="pc-addr"><span data-t="POSTCARD_BACK.to"></span><span data-t="POSTCARD_BACK.from"></span><span data-t="POSTCARD_BACK.date"></span></span>
+            <img class="pc-env" src="./assets/envelope-ps.webp" alt="" loading="lazy">
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="camera-row">
+      <div class="cam-copy">
+        <h3 data-t="CAMERA.title"></h3>
+        <p data-t="CAMERA.hint"></p>
+        <button id="camera" type="button" aria-label="Jepret foto berikutnya"><img src="./assets/camera-vintage.webp" alt="" width="192" height="129" loading="lazy"></button>
+      </div>
+      <div class="polaroids" id="polaroids" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Scene 4: coupons -->
+  <section class="scene" id="s4" data-scene="4">
+    <header class="head"><h2 data-t="COUPON_COPY.title"></h2><p data-t="COUPON_COPY.subtitle"></p></header>
+    <div class="tickets-wrap">
+      <img class="sit b" src="./assets/chibi-sit-boy.webp" alt="" loading="lazy" width="85" height="131">
+      <img class="sit g" src="./assets/chibi-sit-girl.webp" alt="" loading="lazy" width="71" height="122">
+      <div class="tickets" id="tickets"></div>
+    </div>
+    <div class="eggs" id="eggs">
+      <button type="button" class="egg" aria-label="Boneka cowok"><img src="./assets/plush-boy.webp" alt="" loading="lazy" width="110" height="120"></button>
+      <button type="button" class="egg" aria-label="Boneka cewek"><img src="./assets/plush-girl.webp" alt="" loading="lazy" width="109" height="114"></button>
+      <button type="button" class="egg poch" aria-label="Pochita"><img src="./assets/pochita.webp" alt="" loading="lazy" width="137" height="170"></button>
+    </div>
+  </section>
+
+  <!-- Scene 5: finale (birthday strip is injected here when CONFIG.IS_BIRTHDAY is true) -->
+  <section class="scene finale" id="s5" data-scene="5">
+    <div id="birthday"></div>
+    <div class="fin-art" aria-hidden="true">
+      <img class="f-moon" src="./assets/moon-red.webp" alt="" loading="lazy" width="179" height="180">
+      <img class="f-print" src="./assets/heart-fingerprint.webp" alt="" loading="lazy" width="246" height="215">
+      <img class="f-blue" src="./assets/blue-flower.webp" alt="" loading="lazy" width="150" height="151">
+      <img class="f-metal" src="./assets/heart-metal-red.webp" alt="" loading="lazy" width="184" height="179">
+    </div>
+    <p class="fin-line" data-t="FINALE.line"></p>
+    <p class="hand fin-sign" data-t="FINALE.sign"></p>
+    <div class="fin-actions">
+      <button class="btn" id="close" type="button" data-t="FINALE.close"></button>
+      <button class="btn solid" id="copy" type="button" data-t="FINALE.copy"></button>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" id="dock" aria-label="Kontrol surat">
+  <button type="button" id="music" aria-pressed="false" aria-label="Putar kotak musik">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path class="slash" d="M4 4l16 17"/></svg>
+  </button>
+  <span class="dots" id="dots" role="img" aria-label="Bagian 1 dari 5"><i></i><i></i><i></i><i></i><i></i></span>
+  <button type="button" id="replay" aria-label="Kembali ke amplop">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3z"/><path d="M3 7l9 7 9-7"/></svg>
+  </button>
+</nav>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="note" class="hand" role="status"></div>
+<div id="toast" role="status"></div>
+<div id="flash" aria-hidden="true"></div>
+<script src="./app.js" defer></script>
+</body>
+</html>
