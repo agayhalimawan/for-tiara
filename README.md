@@ -8,14 +8,19 @@ Semua teks ada di objek `CONFIG` di bagian paling atas `app.js`.
 
 | Mau ubah | Kunci di `CONFIG` |
 | --- | --- |
-| Isi surat | `LETTER_PARAGRAPHS`, `LETTER_GREETING`, `LETTER_CLOSING` |
+| Isi surat (satu baris = satu paragraf) | `LETTER_PARAGRAPHS`, `LETTER_GREETING`, `LETTER_CLOSING` |
+| Catatan Reze di bawah gambar pembuka | `REZE_NOTE` |
+| Catatan di bawah foto dan di tampilan foto besar | `PHOTO_CONFESSION` |
+| Dua baris penutup | `CLOSING_VOW` |
 | Tanggal | `LETTER_DATE`, `POSTCARD_BACK.date` |
 | Tulisan di balik kartu pos | `POSTCARD_BACK.note` (di bawah ±110 huruf) |
 | Catatan stiker | `STICKER_NOTES` |
 | Foto asli dan caption | `MEMORIES` |
 | Ilustrasi bonus di kamera | `POLAROIDS` |
 | Kupon | `COUPONS` |
-| Pesan balasan yang disalin | `REPLY_MESSAGE` |
+| Pilihan pesan balasan | `REPLY.presets` |
+| Lagu, bisikan pemutar, lirik cadangan | `MUSIC`, `MUSIC_WHISPERS`, `LYRICS` |
+| Mode ulang tahun, layar sandi | `IS_BIRTHDAY`, `PASSCODE` |
 | Bisikan kelopak, pesan Pochita | `PETAL_WHISPERS`, `EASTER_EGG_NOTES` |
 
 ## Lagu
@@ -53,7 +58,7 @@ Foto otomatis masuk ke "Potongan Kita", tampilan besar, dan kamera. Foto potret 
 
 ## Pratinjau WhatsApp
 
-Setelah situs online, ganti `og:image` di `index.html` dengan URL lengkap `https://<username>.github.io/<repo>/assets/og-preview.jpg`. Gambarnya hanya ilustrasi, tanpa foto asli.
+`og:image` di `index.html` harus URL lengkap. Ganti kalau alamat situsnya berubah. Gambarnya hanya ilustrasi, tanpa foto asli.
 
 ## Mode ulang tahun
 
@@ -63,4 +68,4 @@ Ganti `IS_BIRTHDAY: false` menjadi `IS_BIRTHDAY: true`, lalu commit dan push. Ha
 
 Jalankan `python -m http.server` lalu buka `http://localhost:8000`.
 
-Kupon yang sudah distempel tersimpan di browser masing-masing. Untuk mengulang, hapus data situs di browser itu.
+Kupon yang sudah distempel tersimpan di browser masing-masing (kunci `tiara_coupons_v2`). Kalau isi kupon diganti total, naikkan angkanya di `app.js` supaya stempel lama tidak ikut. Untuk mengulang, hapus data situs di browser itu.

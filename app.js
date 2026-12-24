@@ -33,11 +33,21 @@ const CONFIG = {
   // Tambah foto: taruh file di assets/photos/, lalu tambah satu baris di sini.
   // cropFocus = bagian foto yang diutamakan saat dipotong bingkai ("kiri-kanan% atas-bawah%"). tag & date boleh "".
   MEMORIES: [
-    { src: "fotbar-cosplay.webp", caption: "Kamu selalu jadi yang paling standout.", date: "Desember 2026", tag: "cosplay", cropFocus: "40% 40%" },
-    { src: "fotbar-cafe.webp",    caption: "Sederhana gini aja udah cukup banget.", date: "Desember 2026", tag: "kafe", cropFocus: "55% 40%" },
-    { src: "fotbar-bioskop.webp", caption: "Film bagus jadi makin seru karena nontonnya bareng kamu.", date: "Desember 2026", tag: "bioskop", cropFocus: "55% 40%" },
+    { src: "fotbar-cosplay.webp", caption: "Yang paling standout.", date: "Desember 2026", tag: "cosplay", cropFocus: "40% 20%" },
+    { src: "fotbar-cafe.webp",    caption: "Yang selalu nyempil di foto randomku.", date: "Desember 2026", tag: "kafe", cropFocus: "55% 20%" },
+    { src: "fotbar-bioskop.webp", caption: "Sederhana, tapi selalu bikin senyum.", date: "Desember 2026", tag: "bioskop", cropFocus: "55% 20%" },
   ],
   POSTCARD_PHOTO: { src: "fotbar-bioskop.webp", cropFocus: "44% 50%" }, // foto di depan kartu pos
+  // Catatan di bawah foto, juga bisa dibuka dari tampilan foto besar. Tiap baris body = satu paragraf.
+  PHOTO_CONFESSION: {
+    body: [
+      "aku kangen excited kamu aku kangen pap pap random kamu, yang ngisi galeriku yang monoton, selalu ada kamu yang nyempil di antara foto foto random ku😅❤️,",
+      "aku berharap kita bisa balik kaya sebelumnya namun dengan versi yang lebih baik, aku sudah siap dengan semuanya, aku tetap menunggu kamu sampai kapan pun itu jadi...,",
+      "please kembali lagi ya..❤️❤️🌹",
+    ],
+    open: "Baca catatan",
+    close: "Lihat fotonya",
+  },
   WALL: { title: "Potongan Kita", subtitle: "Ketuk fotonya buat lihat lebih besar." },
 
   // ---------- LAYAR SANDI (opsional) ----------
@@ -67,6 +77,17 @@ const CONFIG = {
     cue: "coba tangkap kelopak yang jatuh",
   },
 
+  // Catatan di bawah gambar pembuka. Tiap baris body = satu paragraf.
+  REZE_NOTE: {
+    eyebrow: "TENTANG ILUSTRASI INI",
+    title: "Kenapa selalu Reze?",
+    body: [
+      "Oh iya raaa kamu tau ga? setiap aku bilang reze itu aku lagi ngomongin kamu.",
+      "iya kamu udah jadi reze buat aku, jadi tiap aku mention reze ntah repost or anything, aku ngeliat reze itu kamu,",
+      "i love you as much as i love reze, always be my reze ya 🌹🌹 and i will be your flower boy 😛🌹.",
+    ],
+  },
+
   // Muncul bergantian saat kelopak bunga diketuk.
   PETAL_WHISPERS: [
     "selalu jadi bagian terbaik hari aku",
@@ -81,14 +102,12 @@ const CONFIG = {
   LETTER_DATE: "Desember 2026",
   LETTER_GREETING: "Tiara,",
   LETTER_PARAGRAPHS: [
-    "Aku nulis ini pelan-pelan. Tiap mau mulai, kalimatnya kepanjangan di kepala tapi kependekan di layar. Jadi kalau ada bagian yang agak kaku, maklumin ya, yang nulis lagi deg-degan.",
-    "Aku mau bilang makasih. Buat obrolan yang niatnya cuma sebentar, buat cerita-cerita kecil yang kamu bagi, dan buat caramu bikin hari yang biasa aja jadi hari yang pengen aku ingat.",
-    "Mungkin kamu nggak sadar, tapi sekarang banyak hal yang langsung ngingetin aku ke kamu. Lagu yang lewat, jajanan yang kelihatannya enak, langit yang lagi bagus. Refleksku selalu sama: Tiara harus lihat ini.",
-    "Aku tahu nggak semua harimu gampang. Di hari yang berat, kamu nggak harus kelihatan kuat di depan aku. Boleh cerita, boleh diam, boleh ngeluhin hal yang sama tiga kali. Aku tetap di sini.",
-    "Aku belum bisa janji hal-hal besar. Tapi aku bisa janji buat hadir, buat dengerin, dan buat terus belajar jadi orang yang bikin kamu tenang.",
-    "Makasih ya, udah jadi kamu.",
+    "aa..",
+    "aku janji untuk terakhir ini aku akan berubah sepenuhnya, aku akan buat kamu bahagia, ayo kita kabur dari sini dan hidup bahagia berdua selamanya, jadi aku mohon..mohoon bgt kamu balik lagi ya...",
+    "aku ga bisa hidup tanpa kamu, kamu adalah semua first time aku, aku mau memegang tangan mu lagi..., aku mau kita nge event lagi ya aku mau cosdate sama kamu, kita juga belum ke ragunan bareng, belum ke aquarium bareng...",
+    "please kalau kamu butuh aku lagi aku selama nya di sisi kamu, aku ga akan kemana mana..kamu tau aku dimana, aku harap kamu juga berpikir begini.., please jangan tinggalin aku. I love you..",
   ],
-  LETTER_CLOSING: "Selalu di pihakmu,",
+  LETTER_CLOSING: "Selalu menunggumu,",
   LETTER_SIGNATURE: "— Vans",
   LETTER_SKIP: "Tampilkan semua",
 
@@ -110,7 +129,7 @@ const CONFIG = {
     "chibi-jump": "ayo jalan-jalan, ke mana aja",
     "chibi-poke": "jangan usil terus dong",
     "couple-blush": "ketahuan salting",
-    "couple-black": "janjian baju hitam, yuk",
+    "couple-black": "always be my reze.",
     "couple-white": "pose andalan kita nanti",
     "apple-heart": "buat yang suka lupa makan",
     "daisy-cluster": "tiga bunga, satu buat tiap senyummu hari ini",
@@ -125,7 +144,7 @@ const CONFIG = {
   POLAROIDS: [ // bg: warna latar, fit: cover (penuh) / contain (utuh), zoom: perbesaran
     { img: "panel-top",      caption: "senyum yang ini, tolong disimpan", bg: "#D7A7AC", fit: "cover",   pos: "50% 10%", zoom: 1.32 },
     { img: "panel-bottom",   caption: "muka aku tiap kamu tiba-tiba manis", bg: "#C9DCE6", fit: "cover",   pos: "50% 62%", zoom: 1.24 },
-    { img: "couple-bouquet", caption: "bunganya kalah cantik, maaf ya bunga", bg: "#C9DCE6", fit: "contain", pos: "50% 100%" },
+    { img: "couple-bouquet", caption: "your flower boy.", bg: "#C9DCE6", fit: "contain", pos: "50% 100%" },
     { img: "couple-white",   caption: "dua orang, satu gaya", bg: "#E6C3C6", fit: "contain", pos: "50% 100%" },
   ],
 
@@ -137,10 +156,10 @@ const CONFIG = {
     already: "Kupon ini sudah jadi milikmu. Tagih ke Vans kapan aja.",
   },
   COUPONS: [
-    { title: "Satu Buket Bunga Dadakan", text: "Tanpa acara apa-apa. Datang aja, tiba-tiba." },
-    { title: "Ngopi / Jajan Favoritmu", text: "Kamu yang pilih tempatnya, aku yang traktir." },
-    { title: "Nonton Bareng + Telepon Panjang", text: "Filmnya boleh kamu yang tentuin. Ngobrolnya sampai ngantuk." },
-    { title: "Pesan Apa Aja Pas Lagi Capek", text: "Makanan, minuman, atau cuma ditemenin. Tinggal bilang." },
+    { title: "Cosdate & Nge-event Lagi", text: "Satu hari penuh bebas pilih karakter, foto sepuasnya, dan jadi yang paling seru bareng kamu." },
+    { title: "Jalan ke Ragunan Bareng", text: "Mimpi sederhana yang belum kesampaian — jalan pelan, jajan, dan ketawa seharian." },
+    { title: "Ke Aquarium Bareng", text: "Jalan di bawah kaca biru, pegangan tangan, tanpa buru-buru." },
+    { title: "Selalu di Sisi Kamu", text: "Kapan pun kamu butuh, aku nggak ke mana-mana. Kamu selalu tahu aku di mana." },
   ],
   EASTER_EGG_NOTES: [
     "Guk! Kata Pochita: Tiara harus bahagia hari ini.",
@@ -155,15 +174,25 @@ const CONFIG = {
     done: "Semoga yang tadi kamu minta, pelan-pelan jadi nyata.",
   },
 
+  // Penutup: dua baris, tanpa kembang api.
+  CLOSING_VOW: ["you're my future wife ❤️❤️", "Menua bersama, sampai maut memisahkan."],
   FINALE: {
-    line: "Kalau suatu hari kamu butuh alasan buat senyum, buka surat ini lagi. Isinya masih sama, orangnya juga.",
     sign: "— Vans",
     close: "Tutup & simpan lagi",
     copy: "Salin pesan balasan untuk Vans",
-    copied: "Tersalin. Tinggal tempel di WhatsApp Vans.",
-    copyFail: "Belum bisa menyalin otomatis. Pesannya: ",
   },
-  REPLY_MESSAGE: "Vans, suratnya udah aku baca sampai habis. Makasih ya, aku simpan baik-baik. 🤍",
+  REPLY: {
+    presets: [
+      "Aku udah baca semuanya.",
+      "Makasih udah jujur ya, aku butuh waktu sebentar.",
+      "Boleh kita ngobrol pelan-pelan?",
+    ],
+    hint: "Ketuk salah satu untuk menyalin, atau tulis sendiri.",
+    label: "Tulis pesan sendiri",
+    button: "Salin",
+    copied: "Tersalin. Tinggal tempel di chat Vans.",
+    failed: "Belum bisa menyalin otomatis. Tekan lama pesannya untuk menyalin.",
+  },
 };
 
 /* Posisi stiker dalam % meja: d = desktop [x, y, lebar], m = HP [x, y, lebar], r = rotasi */
@@ -283,7 +312,20 @@ const STICKERS = [
   };
   const showToast = (text, ms = 3200) => { toast.textContent = text; toast.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("on"), ms); };
 
-  const openDialog = (d) => { d.showModal(); body.classList.add("modal"); note.classList.remove("on"); };
+  // The scrollbar's width is handed back as padding so locking the page never shifts it.
+  let opener = null;
+  const openDialog = (d) => {
+    opener = document.activeElement; const r = document.documentElement;
+    r.style.paddingRight = innerWidth - r.clientWidth + "px"; r.classList.add("lock"); d.showModal(); note.classList.remove("on");
+  };
+  // Emoji sit slightly smaller than the serif text and never stretch its line.
+  const rich = (n, text) => { text.split(/(\p{Extended_Pictographic}\uFE0F?)/u).forEach((x, i) => { if (x) n.append(i % 2 ? el("span", "emo", x) : x); }); return n; };
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* in-app browsers: use the old way */ }
+    const back = document.activeElement, t = el("textarea", "offscreen"); t.value = text; t.readOnly = true; body.append(t); t.focus({ preventScroll: true }); t.setSelectionRange(0, text.length);
+    let ok = false; try { ok = document.execCommand("copy"); } catch { /* unsupported */ }
+    t.remove(); back?.focus?.({ preventScroll: true }); return ok;
+  };
 
   /* ---------- canvases ---------- */
   const pc = $("#petals"), pg = pc.getContext("2d"), fc = $("#fx"), fg = fc.getContext("2d");
@@ -398,11 +440,12 @@ const STICKERS = [
     const fade = (to, ms, done) => { clearInterval(fadeT); const from = vol, t0 = performance.now(); fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); vol = from + (to - from) * k; apply(); if (k === 1) { clearInterval(fadeT); done?.(); } }, 60); };
     onSfx = () => { if (mode !== "song" || !song.on()) return; duck = .65; apply(); clearTimeout(duckT); duckT = setTimeout(() => { duck = 1; apply(); }, 400); };
     const blocked = () => { tapBtn.hidden = false; };
-    const failed = () => { if (mode === "song" && want) { setMode("box"); showToast("Lagunya belum bisa dimuat, jadi kotak musik dulu ya."); } };
-    const playing = () => mode === "song" ? song.on() : mode === "box" && want;
+    let dead = false; // the song cannot load here, so later attempts go straight to the music box
+    const failed = () => { dead = true; if (mode === "song" && want) { setMode("box"); showToast("Lagunya belum bisa dimuat, jadi kotak musik dulu ya."); } };
+    const playing = () => want && (mode === "song" ? song.on() : mode === "box");
 
     const playSong = (ms) => {
-      want = true; vol = 0; apply(); song.play(); fade(M.VOLUME, ms);
+      want = true; if (dead) return failed(); vol = 0; apply(); song.play(); fade(M.VOLUME, ms);
       clearTimeout(checkT);
       checkT = setTimeout(() => {
         if (mode !== "song" || !want || song.on()) return;
@@ -532,7 +575,7 @@ const STICKERS = [
   const letter = $("#letter"), skip = $("#skip"), sign = $(".sheet-sign"), inks = [];
   CONFIG.LETTER_PARAGRAPHS.forEach((p) => {
     const n = el("p");
-    (p.match(/[^.!?]+[.!?]*\s*/g) || [p]).forEach((s) => { const i = el("span", "ink", s); inks.push(i); n.append(i); });
+    (p.match(/[^.!?]+[.!?,]*\s*/g) || [p]).forEach((s) => { const i = rich(el("span", "ink"), s); inks.push(i); n.append(i); });
     letter.append(n);
   });
   let inkT = [];
@@ -549,10 +592,15 @@ const STICKERS = [
   const strip = $("#strip"), box = $("#lightbox"), MEM = CONFIG.MEMORIES;
   $$("dialog").forEach((d) => {
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
-    d.addEventListener("close", () => body.classList.remove("modal"));
+    d.addEventListener("close", () => { const r = document.documentElement; r.classList.remove("lock"); r.style.paddingRight = ""; opener?.focus?.({ preventScroll: true }); });
   });
   let at = 0;
+  const lbNote = $("#lbNote"), lbRead = $("#lbRead"), confession = CONFIG.PHOTO_CONFESSION;
+  confession.body.forEach((p) => { $("#confess").append(rich(el("p"), p)); lbNote.append(rich(el("p"), p)); });
+  const reading = (on) => { lbNote.hidden = !on; $("#lbImg").hidden = $("#lbText").hidden = on; lbRead.setAttribute("aria-expanded", on); lbRead.textContent = on ? confession.close : confession.open; if (on) lbNote.scrollTop = 0; };
+  lbRead.addEventListener("click", () => reading(lbNote.hidden));
   const show = (i) => {
+    reading(false);
     at = (i + MEM.length) % MEM.length; const m = MEM[at], im = $("#lbImg");
     im.src = photo(m.src); im.alt = m.caption; $("#lbCap").textContent = m.caption; $("#lbDate").textContent = m.date || "";
     if (!calm.matches) im.animate([{ opacity: 0, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "ease-out" });
@@ -560,7 +608,7 @@ const STICKERS = [
   MEM.forEach((m, i) => {
     const b = el("button", "snap"), pic = el("span", "snap-pic"), im = el("img"), t = el("img", "snap-tape");
     b.type = "button"; b.setAttribute("aria-label", "Perbesar foto: " + m.caption); b.style.setProperty("--r", [-2.6, 1.6, -1.2, 2.4][i % 4] + "deg");
-    im.src = photo(m.src); im.alt = ""; im.loading = "lazy"; im.draggable = false; im.style.objectPosition = m.cropFocus || "50% 50%";
+    im.width = 1100; im.height = 733; im.loading = "lazy"; im.decoding = "async"; im.src = photo(m.src); im.alt = ""; im.draggable = false; im.style.objectPosition = m.cropFocus || "50% 50%";
     im.addEventListener("load", () => { if (im.naturalHeight > im.naturalWidth) b.classList.add("tall"); });
     im.addEventListener("error", () => b.remove());
     t.src = asset(i % 2 ? "tape-green-gingham" : "tape-pink-hearts"); t.alt = ""; t.loading = "lazy"; pic.append(im); b.append(t, pic, el("span", "snap-cap", m.caption));
@@ -575,7 +623,8 @@ const STICKERS = [
   box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
   let swipeX = null;
   const fig = $("figure", box);
-  fig.addEventListener("pointerdown", (e) => { swipeX = e.clientX; });
+  fig.addEventListener("pointerdown", (e) => { swipeX = e.target.closest("button") ? null : e.clientX; });
+  fig.addEventListener("dragstart", (e) => e.preventDefault()); addEventListener("pointercancel", () => { swipeX = null; });
   addEventListener("pointerup", (e) => { if (swipeX === null) return; const d = e.clientX - swipeX; swipeX = null; if (box.open && Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); });
   $("#pcPhoto").src = photo(CONFIG.POSTCARD_PHOTO.src); $("#pcPhoto").style.objectPosition = CONFIG.POSTCARD_PHOTO.cropFocus;
 
@@ -584,7 +633,7 @@ const STICKERS = [
   STICKERS.forEach((s) => {
     const b = el("button", "sticker " + (s.cls || "") + (s.id.startsWith("chibi") ? " chibi" : "")), im = el("img");
     b.type = "button"; b.dataset.note = CONFIG.STICKER_NOTES[s.id] || "";
-    im.src = asset(s.id); im.alt = s.alt; im.loading = "lazy"; im.draggable = false; b.append(im);
+    im.loading = "lazy"; im.decoding = "async"; im.src = asset(s.id); im.alt = s.alt; im.draggable = false; b.append(im);
     const v = { "--x": s.d[0], "--y": s.d[1], "--w": s.d[2], "--mx": s.m[0], "--my": s.m[1], "--mw": s.m[2], "--r": s.r };
     for (const k in v) b.style.setProperty(k, v[k]);
     let sx, sy, ox = 0, oy = 0, nx = 0, ny = 0, on = false, moved = false;
@@ -638,12 +687,12 @@ const STICKERS = [
   });
 
   /* ---------- scene 4: coupons ---------- */
-  const KEY = "for-tiara-coupons", C = CONFIG.COUPON_COPY;
+  const KEY = "tiara_coupons_v2", C = CONFIG.COUPON_COPY;
   let saved = [];
   try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) saved = v; } catch { /* private mode */ }
   CONFIG.COUPONS.forEach((c, i) => {
     const b = el("button", "ticket"), t = el("span", "t-body"), m = el("span", "t-main"), s = el("span", "t-stub");
-    b.type = "button"; m.append(el("strong", "", c.title), el("span", "", c.text)); s.append(el("b", "", i + 1), el("em", "", C.stub));
+    b.type = "button"; m.append(el("strong", "", c.title.replace(/-/g, "-\u2060")), el("span", "", c.text)); s.append(el("b", "", i + 1), el("em", "", C.stub));
     t.append(m, s); b.append(t, el("span", "t-stamp", C.stamp));
     const mark = () => { b.classList.add("claimed"); b.setAttribute("aria-pressed", "true"); };
     b.setAttribute("aria-pressed", "false"); if (saved.includes(i)) mark();
@@ -672,18 +721,40 @@ const STICKERS = [
     });
     $("#birthday").append(box);
   }
-  $("#copy").addEventListener("click", async (e) => {
-    const btn = e.currentTarget; let ok = false;
-    try { await navigator.clipboard.writeText(CONFIG.REPLY_MESSAGE); ok = true; } catch {
-      const t = el("textarea"); t.value = CONFIG.REPLY_MESSAGE; t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0"; body.append(t); t.select();
-      try { ok = document.execCommand("copy"); } catch { /* unsupported */ } t.remove(); btn.focus();
-    }
-    ok ? showToast(CONFIG.FINALE.copied) : showToast(CONFIG.FINALE.copyFail + CONFIG.REPLY_MESSAGE, 9000);
+  const reply = $("#reply"), copyBtn = $("#copy"), own = $("#own"), R = CONFIG.REPLY;
+  const send = async (text) => { const ok = await copyText(text); showToast(ok ? R.copied : R.failed, ok ? 3200 : 7000); };
+  R.presets.forEach((p) => { const b = el("button", "preset", p); b.type = "button"; b.addEventListener("click", () => { $$(".preset").forEach((x) => x.classList.toggle("on", x === b)); send(p); }); $("#presets").append(b); });
+  copyBtn.addEventListener("click", () => { const on = reply.hidden; reply.hidden = !on; copyBtn.setAttribute("aria-expanded", on); if (on) reply.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "nearest" }); queueTuck(); });
+  $("#ownForm").addEventListener("submit", (e) => { e.preventDefault(); const t = own.value.trim(); if (!t) return own.focus(); $$(".preset").forEach((x) => x.classList.remove("on")); send(t); });
+
+  /* ---------- Reze note + closing vow ---------- */
+  const slip = $("#slip");
+  CONFIG.REZE_NOTE.body.forEach((p) => $("#rezeBody").append(rich(el("p"), p)));
+  CONFIG.CLOSING_VOW.forEach((p, k) => { const n = rich($("#vow" + (k + 1)), p); n.hidden = !p; });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !body.classList.contains("sealed")) { o.disconnect(); slip.classList.add("on"); } }, { rootMargin: "0px 0px -12% 0px" }).observe(slip);
+
+  /* ---------- progress hairline, chapters, and a dock that steps aside ---------- */
+  const bar = $("#progress"), rail = $("#rail");
+  ["Sampul", "Hero", "Surat", "Foto", "Janji", "Akhir"].forEach((name, k) => {
+    const b = el("button"); b.type = "button"; b.append(el("span", "", name), el("i"));
+    b.addEventListener("click", () => { if (!k) return reseal(); $(["", "#s1", "#s2", "#wall", "#s4", "#s5"][k])?.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }); });
+    rail.append(b);
   });
+  let tuckQueued = false;
+  const tuck = () => {
+    tuckQueued = false;
+    const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`;
+    body.classList.toggle("past", scrollY > innerHeight * .3);
+    const left = dock.offsetLeft - 8, top = dock.offsetTop - 8;
+    const hit = $$(".scene p,.scene h2,.ticket,.fin-actions button,.reply,#skip:not(.gone),.egg,#camera").some((n) => { const r = n.getBoundingClientRect(); return r.width && r.bottom > top && r.top < top + dock.offsetHeight + 16 && r.right > left && r.left < left + dock.offsetWidth + 16; });
+    body.classList.toggle("tucked", hit && !body.classList.contains("panel") && !dock.matches(":focus-within:has(:focus-visible)"));
+  };
+  function queueTuck() { if (!tuckQueued) { tuckQueued = true; requestAnimationFrame(tuck); } }
+  addEventListener("scroll", queueTuck, { passive: true }); addEventListener("resize", queueTuck); dock.addEventListener("focusin", queueTuck); setInterval(queueTuck, 400);
 
   /* ---------- dock ---------- */
   const dots = $("#dots");
-  const setDot = (n) => { [...dots.children].forEach((d, i) => d.classList.toggle("on", i === n - 1)); dots.setAttribute("aria-label", `Bagian ${n} dari 5`); };
+  const setDot = (n) => { [...rail.children].forEach((b, i) => i === n ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")); [...dots.children].forEach((d, i) => d.classList.toggle("on", i === n - 1)); dots.setAttribute("aria-label", `Bagian ${n} dari 5`); };
   setDot(1);
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const n = +e.target.dataset.scene; setDot(n); if (!body.classList.contains("sealed")) body.dataset.at = n; } }), { rootMargin: "-50% 0px -50% 0px" });
   $$("[data-scene]").forEach((s) => seen.observe(s));

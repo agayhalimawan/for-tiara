@@ -74,9 +74,19 @@
       <p class="hero-sub" data-t="HERO.subtitle"></p>
       <p class="hand hero-cue" data-t="HERO.cue"></p>
     </div>
+    <div class="hero-art">
     <div class="spread" id="spread">
       <img class="p-top" src="./assets/panel-top.webp" width="677" height="647" alt="Ilustrasi gadis berambut ungu tersenyum sambil menyodorkan buket bunga">
       <img class="p-bot" src="./assets/panel-bottom.webp" width="668" height="616" alt="Ilustrasi cowok pirang tersipu, setangkai bunga merah diselipkan di rambutnya">
+    </div>
+      <aside class="slip" id="slip">
+        <div class="slip-body">
+          <img class="slip-pin" src="./assets/daisy-cluster.webp" alt="" width="175" height="163" loading="lazy" decoding="async">
+          <p class="eyebrow" data-t="REZE_NOTE.eyebrow"></p>
+          <h2 data-t="REZE_NOTE.title"></h2>
+          <div id="rezeBody"></div>
+        </div>
+      </aside>
       <p class="hand margin-note" data-t="HERO.marginNote"></p>
     </div>
   </section>
@@ -90,16 +100,16 @@
     <div class="record-copy">
       <h2 data-t="MUSIC.TITLE"></h2>
       <p class="by" data-t="MUSIC.ARTIST"></p>
-      <p class="hand" data-t="MUSIC.DEDICATION_NOTE"></p>
+      <p class="why" data-t="MUSIC.DEDICATION_NOTE"></p>
     </div>
   </section>
 
   <!-- Scene 2: letter -->
   <section class="scene" id="s2" data-scene="2">
     <article class="sheet" id="sheet">
-      <img class="sheet-tape" src="./assets/tape-pink-hearts.webp" alt="" width="377" height="87" loading="lazy">
-      <img class="sheet-lily" src="./assets/lily-flower.webp" alt="" width="282" height="264" loading="lazy">
-      <img class="sheet-bandaid" src="./assets/bandaid-heart.webp" alt="" width="75" height="299" loading="lazy">
+      <img class="sheet-tape" src="./assets/tape-pink-hearts.webp" alt="" width="377" height="87" loading="lazy" decoding="async">
+      <img class="sheet-lily" src="./assets/lily-flower.webp" alt="" width="282" height="264" loading="lazy" decoding="async">
+      <img class="sheet-bandaid" src="./assets/bandaid-heart.webp" alt="" width="75" height="299" loading="lazy" decoding="async">
       <p class="sheet-date" data-t="LETTER_DATE"></p>
       <h2 class="sheet-hi" data-t="LETTER_GREETING"></h2>
       <div id="letter"></div>
@@ -112,6 +122,10 @@
   <section class="scene wall" id="wall" data-scene="3">
     <header class="head"><h2 data-t="WALL.title"></h2><p data-t="WALL.subtitle"></p></header>
     <div class="strip" id="strip"></div>
+    <div class="confess" id="confess">
+      <img class="confess-tape" src="./assets/tape-pink-hearts.webp" alt="" width="377" height="87" loading="lazy" decoding="async">
+      <img class="confess-bow" src="./assets/red-bow.webp" alt="" width="177" height="184" loading="lazy" decoding="async">
+    </div>
   </section>
 
   <!-- Scene 3: postcard + scrapbook -->
@@ -121,15 +135,15 @@
       <button class="postcard" id="postcard" type="button" aria-pressed="false">
         <span class="flip">
           <span class="face front">
-            <span class="photo"><img id="pcPhoto" alt="" loading="lazy"><i></i><i></i><i></i><i></i></span>
-            <img class="fav" src="./assets/patch-fav-person.webp" alt="" loading="lazy">
-            <span class="stamp"><img src="./assets/cat-paws-perfect.webp" alt="" loading="lazy"></span>
+            <span class="photo"><img id="pcPhoto" alt="" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i></span>
+            <img class="fav" src="./assets/patch-fav-person.webp" alt="" loading="lazy" decoding="async">
+            <span class="stamp"><img src="./assets/cat-paws-perfect.webp" alt="" loading="lazy" decoding="async"></span>
             <svg class="cancel" viewBox="0 0 160 60" aria-hidden="true"><g fill="none" stroke="#1F1C1A" stroke-opacity=".42" stroke-width="1.5"><path d="M0 10q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M0 22q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M0 34q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/><path d="M0 46q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></g></svg>
           </span>
           <span class="face back">
             <span class="pc-note" data-t="POSTCARD_BACK.note"></span>
             <span class="pc-addr"><span data-t="POSTCARD_BACK.to"></span><span data-t="POSTCARD_BACK.from"></span><span data-t="POSTCARD_BACK.date"></span></span>
-            <img class="pc-env" src="./assets/envelope-ps.webp" alt="" loading="lazy">
+            <img class="pc-env" src="./assets/envelope-ps.webp" alt="" loading="lazy" decoding="async">
           </span>
         </span>
       </button>
@@ -139,7 +153,7 @@
       <div class="cam-copy">
         <h3 data-t="CAMERA.title"></h3>
         <p data-t="CAMERA.hint"></p>
-        <button id="camera" type="button" aria-label="Jepret foto berikutnya"><img src="./assets/camera-vintage.webp" alt="" width="192" height="129" loading="lazy"></button>
+        <button id="camera" type="button" aria-label="Jepret foto berikutnya"><img src="./assets/camera-vintage.webp" alt="" width="192" height="129" loading="lazy" decoding="async"></button>
       </div>
       <div class="polaroids" id="polaroids" aria-live="polite"></div>
     </div>
@@ -149,14 +163,14 @@
   <section class="scene" id="s4" data-scene="4">
     <header class="head"><h2 data-t="COUPON_COPY.title"></h2><p data-t="COUPON_COPY.subtitle"></p></header>
     <div class="tickets-wrap">
-      <img class="sit b" src="./assets/chibi-sit-boy.webp" alt="" loading="lazy" width="85" height="131">
-      <img class="sit g" src="./assets/chibi-sit-girl.webp" alt="" loading="lazy" width="71" height="122">
+      <img class="sit b" src="./assets/chibi-sit-boy.webp" alt="" loading="lazy" decoding="async" width="85" height="131">
+      <img class="sit g" src="./assets/chibi-sit-girl.webp" alt="" loading="lazy" decoding="async" width="71" height="122">
       <div class="tickets" id="tickets"></div>
     </div>
     <div class="eggs" id="eggs">
-      <button type="button" class="egg" aria-label="Boneka cowok"><img src="./assets/plush-boy.webp" alt="" loading="lazy" width="110" height="120"></button>
-      <button type="button" class="egg" aria-label="Boneka cewek"><img src="./assets/plush-girl.webp" alt="" loading="lazy" width="109" height="114"></button>
-      <button type="button" class="egg poch" aria-label="Pochita"><img src="./assets/pochita.webp" alt="" loading="lazy" width="137" height="170"></button>
+      <button type="button" class="egg" aria-label="Boneka cowok"><img src="./assets/plush-boy.webp" alt="" loading="lazy" decoding="async" width="110" height="120"></button>
+      <button type="button" class="egg" aria-label="Boneka cewek"><img src="./assets/plush-girl.webp" alt="" loading="lazy" decoding="async" width="109" height="114"></button>
+      <button type="button" class="egg poch" aria-label="Pochita"><img src="./assets/pochita.webp" alt="" loading="lazy" decoding="async" width="137" height="170"></button>
     </div>
   </section>
 
@@ -164,20 +178,34 @@
   <section class="scene finale" id="s5" data-scene="5">
     <div id="birthday"></div>
     <div class="fin-art" aria-hidden="true">
-      <img class="f-moon" src="./assets/moon-red.webp" alt="" loading="lazy" width="179" height="180">
-      <img class="f-print" src="./assets/heart-fingerprint.webp" alt="" loading="lazy" width="246" height="215">
-      <img class="f-blue" src="./assets/blue-flower.webp" alt="" loading="lazy" width="150" height="151">
-      <img class="f-metal" src="./assets/heart-metal-red.webp" alt="" loading="lazy" width="184" height="179">
+      <img class="f-moon" src="./assets/moon-red.webp" alt="" loading="lazy" decoding="async" width="179" height="180">
+      <img class="f-print" src="./assets/heart-fingerprint.webp" alt="" loading="lazy" decoding="async" width="246" height="215">
+      <img class="f-blue" src="./assets/blue-flower.webp" alt="" loading="lazy" decoding="async" width="150" height="151">
+      <img class="f-metal" src="./assets/heart-metal-red.webp" alt="" loading="lazy" decoding="async" width="184" height="179">
     </div>
-    <p class="fin-line" data-t="FINALE.line"></p>
+    <div class="vow">
+      <p class="vow-1" id="vow1"></p>
+      <p class="vow-2" id="vow2"></p>
+    </div>
     <p class="hand fin-sign" data-t="FINALE.sign"></p>
     <div class="fin-actions">
       <button class="btn" id="close" type="button" data-t="FINALE.close"></button>
-      <button class="btn solid" id="copy" type="button" data-t="FINALE.copy"></button>
+      <button class="btn solid" id="copy" type="button" aria-expanded="false" aria-controls="reply" data-t="FINALE.copy"></button>
+    </div>
+    <div class="reply" id="reply" hidden>
+      <p class="reply-hint" data-t="REPLY.hint"></p>
+      <div id="presets"></div>
+      <form id="ownForm">
+        <label for="own" data-t="REPLY.label"></label>
+        <textarea id="own" rows="2" maxlength="400"></textarea>
+        <button class="btn" type="submit" data-t="REPLY.button"></button>
+      </form>
     </div>
   </section>
 </main>
 
+<div id="progress" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-label="Bagian surat"></nav>
 <nav class="dock" id="dock" aria-label="Kontrol surat">
   <button type="button" id="music" aria-label="Putar musik"><span class="disc" aria-hidden="true"></span></button>
   <button type="button" id="more" aria-expanded="false" aria-controls="player" aria-label="Buka pemutar lagu"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -206,14 +234,14 @@
   <div class="ly-body" id="lyBody"></div>
 </dialog>
 <dialog id="lightbox" aria-label="Foto kenangan">
-  <figure><img id="lbImg" alt=""><figcaption><span class="hand" id="lbCap"></span><small id="lbDate"></small></figcaption></figure>
+  <figure><img id="lbImg" alt=""><div id="lbNote" tabindex="0" aria-label="Catatan dari Vans" hidden></div><figcaption><span id="lbText"><span class="hand" id="lbCap"></span><small id="lbDate"></small></span><button type="button" id="lbRead" aria-expanded="false" aria-controls="lbNote"></button></figcaption></figure>
   <button type="button" class="x" data-close aria-label="Tutup foto">×</button>
   <button type="button" class="nav p" id="lbPrev" aria-label="Foto sebelumnya">‹</button><button type="button" class="nav n" id="lbNext" aria-label="Foto berikutnya">›</button>
 </dialog>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="note" class="hand" role="status"></div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="flash" aria-hidden="true"></div>
 <script src="./app.js" defer></script>
 </body>
